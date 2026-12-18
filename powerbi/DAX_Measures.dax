@@ -1,0 +1,101 @@
+// ============================================================================
+// Medical Care & Patient Financial Aid — Power BI DAX Measures
+// Table: Patients (imported from ../data/patients.csv)
+// Currency: INR (₹)
+// ============================================================================
+
+// --- 1. CLINICAL & BED STATUS MEASURES ---
+
+Total Patients =
+COUNTROWS(Patients)
+
+Relieved Patients =
+CALCULATE(
+    COUNTROWS(Patients),
+    Patients[IsRelieved] = "Yes"
+)
+
+Recovery Rate % =
+DIVIDE([Relieved Patients], [Total Patients], 0)
+
+Serious In Bed Patients =
+CALCULATE(
+    COUNTROWS(Patients),
+    Patients[IsSeriousInBed] = "Yes"
+)
+
+Critical ICU Patients =
+CALCULATE(
+    COUNTROWS(Patients),
+    Patients[ClinicalStatus] = "Critical - ICU"
+)
+
+Stable Admitted Patients =
+CALCULATE(
+    COUNTROWS(Patients),
+    Patients[ClinicalStatus] = "Stable - Admitted"
+)
+
+
+// --- 2. TREATMENT COST & PENDING BILLING MEASURES ---
+
+Total Treatment Required (INR) =
+SUM(Patients[TotalRequiredINR])
+
+Total Amount Paid (INR) =
+SUM(Patients[AmountPaidINR])
+
+Total Insurance Covered (INR) =
+SUM(Patients[InsuranceCoveredINR])
+
+Total Pending Amount (INR) =
+SUM(Patients[PendingAmountINR])
+
+Collection Rate % =
+DIVIDE([Total Amount Paid (INR)], [Total Treatment Required (INR)], 0)
+
+Pending Share % =
+DIVIDE([Total Pending Amount (INR)], [Total Treatment Required (INR)], 0)
+
+
+// --- 3. FAMILY INCOME, ADJUSTMENT & FINANCIAL AID MEASURES ---
+
+Patients Needing Financial Help =
+CALCULATE(
+    COUNTROWS(Patients),
+    Patients[NeedsFinancialHelp] = "Yes"
+)
+
+Urgent Aid Cases =
+CALCULATE(
+    COUNTROWS(Patients),
+    Patients[FinancialHelpPriority] = "Urgent"
+)
+
+High Aid Cases =
+CALCULATE(
+    COUNTROWS(Patients),
+    Patients[FinancialHelpPriority] = "High"
+)
+
+Total Recommended Aid (INR) =
+SUM(Patients[RecommendedAidINR])
+
+Unadjusted Deficit After Aid (INR) =
+MAX(0, [Total Pending Amount (INR)] - [Total Recommended Aid (INR)])
+
+Avg Monthly Family Income (INR) =
+AVERAGE(Patients[MonthlyFamilyIncomeINR])
+
+Serious In Bed Pending (INR) =
+CALCULATE(
+    SUM(Patients[PendingAmountINR]),
+    Patients[IsSeriousInBed] = "Yes"
+)
+
+Months of Family Income Needed for Pending =
+DIVIDE(
+    [Total Pending Amount (INR)],
+    SUM(Patients[MonthlyFamilyIncomeINR]),
+    0
+)

@@ -1,0 +1,165 @@
+{
+  "name": "MedicalCareDashboard",
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-IN",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "CsvFilePath",
+        "kind": "m",
+        "expression": "\"C:\\\\Users\\\\tanveet.kaur\\\\.gemini\\\\antigravity\\\\scratch\\\\medical-care-dashboard\\\\data\\\\patients.csv\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Patients",
+        "columns": [
+          { "name": "PatientID", "dataType": "string", "sourceColumn": "PatientID" },
+          { "name": "PatientName", "dataType": "string", "sourceColumn": "PatientName" },
+          { "name": "Age", "dataType": "int64", "sourceColumn": "Age", "summarizeBy": "average" },
+          { "name": "Gender", "dataType": "string", "sourceColumn": "Gender" },
+          { "name": "CityDistrict", "dataType": "string", "sourceColumn": "CityDistrict" },
+          { "name": "AdmissionDate", "dataType": "dateTime", "sourceColumn": "AdmissionDate", "formatString": "dd-mmm-yyyy" },
+          { "name": "DischargeOrExpectedDate", "dataType": "dateTime", "sourceColumn": "DischargeOrExpectedDate", "formatString": "dd-mmm-yyyy" },
+          { "name": "WardBed", "dataType": "string", "sourceColumn": "WardBed" },
+          { "name": "PrimaryDiagnosis", "dataType": "string", "sourceColumn": "PrimaryDiagnosis" },
+          { "name": "AttendingDoctor", "dataType": "string", "sourceColumn": "AttendingDoctor" },
+          { "name": "ClinicalStatus", "dataType": "string", "sourceColumn": "ClinicalStatus" },
+          { "name": "BedStatus", "dataType": "string", "sourceColumn": "BedStatus" },
+          { "name": "SeverityScore", "dataType": "int64", "sourceColumn": "SeverityScore", "summarizeBy": "average" },
+          { "name": "IsSeriousInBed", "dataType": "string", "sourceColumn": "IsSeriousInBed" },
+          { "name": "IsRelieved", "dataType": "string", "sourceColumn": "IsRelieved" },
+          { "name": "TotalRequiredINR", "dataType": "int64", "sourceColumn": "TotalRequiredINR", "formatString": "₹#,0" },
+          { "name": "AmountPaidINR", "dataType": "int64", "sourceColumn": "AmountPaidINR", "formatString": "₹#,0" },
+          { "name": "InsuranceCoveredINR", "dataType": "int64", "sourceColumn": "InsuranceCoveredINR", "formatString": "₹#,0" },
+          { "name": "PendingAmountINR", "dataType": "int64", "sourceColumn": "PendingAmountINR", "formatString": "₹#,0" },
+          { "name": "FinancialStatus", "dataType": "string", "sourceColumn": "FinancialStatus" },
+          { "name": "FamilyIncomeSource", "dataType": "string", "sourceColumn": "FamilyIncomeSource" },
+          { "name": "MonthlyFamilyIncomeINR", "dataType": "int64", "sourceColumn": "MonthlyFamilyIncomeINR", "formatString": "₹#,0" },
+          { "name": "EarningMembersCount", "dataType": "int64", "sourceColumn": "EarningMembersCount" },
+          { "name": "DependentsCount", "dataType": "int64", "sourceColumn": "DependentsCount" },
+          { "name": "AdjustmentPlan", "dataType": "string", "sourceColumn": "AdjustmentPlan" },
+          { "name": "AdjustmentFeasibility", "dataType": "string", "sourceColumn": "AdjustmentFeasibility" },
+          { "name": "NeedsFinancialHelp", "dataType": "string", "sourceColumn": "NeedsFinancialHelp" },
+          { "name": "FinancialHelpPriority", "dataType": "string", "sourceColumn": "FinancialHelpPriority" },
+          { "name": "RecommendedAidINR", "dataType": "int64", "sourceColumn": "RecommendedAidINR", "formatString": "₹#,0" },
+          { "name": "SocialWorkerNotes", "dataType": "string", "sourceColumn": "SocialWorkerNotes" }
+        ],
+        "partitions": [
+          {
+            "name": "Patients",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFilePath), [Delimiter=\",\", Columns=30, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    ChangedTypes = Table.TransformColumnTypes(PromotedHeaders, {",
+                "        {\"PatientID\", type text}, {\"PatientName\", type text}, {\"Age\", Int64.Type},",
+                "        {\"Gender\", type text}, {\"CityDistrict\", type text},",
+                "        {\"AdmissionDate\", type date}, {\"DischargeOrExpectedDate\", type date},",
+                "        {\"WardBed\", type text}, {\"PrimaryDiagnosis\", type text}, {\"AttendingDoctor\", type text},",
+                "        {\"ClinicalStatus\", type text}, {\"BedStatus\", type text}, {\"SeverityScore\", Int64.Type},",
+                "        {\"IsSeriousInBed\", type text}, {\"IsRelieved\", type text},",
+                "        {\"TotalRequiredINR\", Int64.Type}, {\"AmountPaidINR\", Int64.Type},",
+                "        {\"InsuranceCoveredINR\", Int64.Type}, {\"PendingAmountINR\", Int64.Type},",
+                "        {\"FinancialStatus\", type text}, {\"FamilyIncomeSource\", type text},",
+                "        {\"MonthlyFamilyIncomeINR\", Int64.Type}, {\"EarningMembersCount\", Int64.Type},",
+                "        {\"DependentsCount\", Int64.Type}, {\"AdjustmentPlan\", type text},",
+                "        {\"AdjustmentFeasibility\", type text}, {\"NeedsFinancialHelp\", type text},",
+                "        {\"FinancialHelpPriority\", type text}, {\"RecommendedAidINR\", Int64.Type},",
+                "        {\"SocialWorkerNotes\", type text}",
+                "    })",
+                "in",
+                "    ChangedTypes"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Patients",
+            "expression": "COUNTROWS(Patients)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Relieved Patients",
+            "expression": "CALCULATE(COUNTROWS(Patients), Patients[IsRelieved] = \"Yes\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Recovery Rate %",
+            "expression": "DIVIDE([Relieved Patients], [Total Patients], 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Serious In Bed Patients",
+            "expression": "CALCULATE(COUNTROWS(Patients), Patients[IsSeriousInBed] = \"Yes\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Critical ICU Patients",
+            "expression": "CALCULATE(COUNTROWS(Patients), Patients[ClinicalStatus] = \"Critical - ICU\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total Treatment Required (INR)",
+            "expression": "SUM(Patients[TotalRequiredINR])",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Total Amount Paid (INR)",
+            "expression": "SUM(Patients[AmountPaidINR])",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Total Insurance Covered (INR)",
+            "expression": "SUM(Patients[InsuranceCoveredINR])",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Total Pending Amount (INR)",
+            "expression": "SUM(Patients[PendingAmountINR])",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Collection Rate %",
+            "expression": "DIVIDE([Total Amount Paid (INR)], [Total Treatment Required (INR)], 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Patients Needing Financial Help",
+            "expression": "CALCULATE(COUNTROWS(Patients), Patients[NeedsFinancialHelp] = \"Yes\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Urgent Aid Cases",
+            "expression": "CALCULATE(COUNTROWS(Patients), Patients[FinancialHelpPriority] = \"Urgent\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total Recommended Aid (INR)",
+            "expression": "SUM(Patients[RecommendedAidINR])",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Avg Monthly Family Income (INR)",
+            "expression": "AVERAGE(Patients[MonthlyFamilyIncomeINR])",
+            "formatString": "₹#,0"
+          },
+          {
+            "name": "Unadjusted Deficit After Aid (INR)",
+            "expression": "MAX(0, [Total Pending Amount (INR)] - [Total Recommended Aid (INR)])",
+            "formatString": "₹#,0"
+          }
+        ]
+      }
+    ]
+  }
+}

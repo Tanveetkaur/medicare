@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/pbi/item/definition/v1.0.0/definition.json",
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../MedicalCareDashboard.SemanticModel"
+    },
+    "byConnection": null
+  }
+}

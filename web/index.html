@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedCare BI — Patient Recovery, Bed Status & Financial Aid Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">+</div>
+      <div>
+        <h1 class="brand-title">MedCare BI — Clinical &amp; Patient Financial Aid Portal</h1>
+        <p class="brand-sub">Relieved &amp; Serious-in-Bed Tracking · Treatment Cost &amp; Pending (₹) · Family Income &amp; Financial Help</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnAddPatient" class="btn btn-primary" type="button">+ Add Patient</button>
+      <label class="btn btn-dark" for="csvFileInput" style="margin:0;">Import CSV</label>
+      <input id="csvFileInput" type="file" accept=".csv" class="hidden" />
+      <button id="btnExportCsv" class="btn btn-dark" type="button" title="Export CSV to refresh Power BI Desktop">Export CSV (Power BI)</button>
+      <button id="btnPrint" class="btn btn-dark" type="button">Print Report</button>
+      <button id="btnResetData" class="btn btn-dark" type="button" title="Restore sample 36-patient dataset">Reset Data</button>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Dashboard pages">
+    <div class="tabs-list">
+      <button class="tab-btn active" data-tab="overview" type="button">
+        Overview &amp; Clinical
+        <span id="pillTotal" class="tab-pill">0</span>
+      </button>
+      <button class="tab-btn" data-tab="serious" type="button">
+        Serious in Bed
+        <span id="pillSerious" class="tab-pill tab-pill-danger">0</span>
+      </button>
+      <button class="tab-btn" data-tab="finance" type="button">
+        Treatment Cost &amp; Pending
+        <span id="pillPending" class="tab-pill">₹0</span>
+      </button>
+      <button class="tab-btn" data-tab="aid" type="button">
+        Family Income &amp; Financial Help
+        <span id="pillAid" class="tab-pill tab-pill-danger">0</span>
+      </button>
+      <button class="tab-btn" data-tab="directory" type="button">
+        All Patients Directory
+      </button>
+    </div>
+    <div class="panel-subtitle" id="lastSyncText">Dataset synced with Power BI schema</div>
+  </nav>
+
+  <main class="container">
+    <!-- Power BI-style Slicer Bar -->
+    <section class="slicer-bar" aria-label="Dashboard slicers">
+      <div class="slicer-group">
+        <label for="filterSearch">Search Patient / Doctor / Ward</label>
+        <input id="filterSearch" type="search" placeholder="Name, PAT-ID, diagnosis, district..." />
+      </div>
+      <div class="slicer-group">
+        <label for="filterClinical">Clinical &amp; Bed Status</label>
+        <select id="filterClinical">
+          <option value="ALL">All Clinical Statuses</option>
+          <option value="Relieved">Relieved (Discharged)</option>
+          <option value="SERIOUS_ALL">Serious in Bed (All Critical + Bedridden)</option>
+          <option value="Critical - ICU">Critical - ICU Only</option>
+          <option value="Serious in Bed">Serious in Bed Only</option>
+          <option value="Stable - Admitted">Stable - Admitted</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="filterDiagnosis">Disease / Diagnosis</label>
+        <select id="filterDiagnosis">
+          <option value="ALL">All Diseases</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="filterIncome">Family Income Source</label>
+        <select id="filterIncome">
+          <option value="ALL">All Income Sources</option>
+        </select>
+      </div>
+      <div class="slicer-group">
+        <label for="filterHelp">Financial Help Needed</label>
+        <select id="filterHelp">
+          <option value="ALL">All Patients</option>
+          <option value="YES">Needs Financial Help (Yes)</option>
+          <option value="URGENT">Urgent Priority Only</option>
+          <option value="HIGH_URGENT">Urgent + High Priority</option>
+          <option value="NO">No Aid Needed</option>
+        </select>
+      </div>
+      <div class="slicer-group" style="flex-direction:row;align-items:end;gap:8px;">
+        <button id="btnClearFilters" class="btn btn-outline" type="button" style="width:100%;">Clear Slicers</button>
+      </div>
+    </section>
+
+    <div id="activeFiltersBar" class="active-filters hidden"></div>
+
+    <!-- KPI Cards (always reflect active slicers) -->
+    <section class="kpi-grid" aria-label="Key clinical and financial metrics">
+      <div class="kpi-card" data-kpi-filter="ALL" title="Click to show all patients">
+        <div class="kpi-label">Total Patients</div>
+        <div id="kpiTotal" class="kpi-value tabular">0</div>
+        <div id="kpiTotalSub" class="kpi-sub">Active &amp; discharged cohort</div>
+      </div>
+      <div class="kpi-card kpi-relieved" data-kpi-filter="Relieved" title="Click to filter Relieved patients">
+        <div class="kpi-label">Relieved from Disease</div>
+        <div id="kpiRelieved" class="kpi-value tabular">0</div>
+        <div id="kpiRelievedSub" class="kpi-sub">0% recovery rate</div>
+      </div>
+      <div class="kpi-card kpi-serious" data-kpi-filter="SERIOUS_ALL" title="Click to filter Serious in Bed patients">
+        <div class="kpi-label">Serious in Bed (ICU + Bedridden)</div>
+        <div id="kpiSerious" class="kpi-value tabular">0</div>
+        <div id="kpiSeriousSub" class="kpi-sub">0 critical in ICU</div>
+      </div>
+      <div class="kpi-card kpi-blue" data-kpi-tab="finance" title="Click to open Treatment Cost & Pending tab">
+        <div class="kpi-label">Treatment Required (₹)</div>
+        <div id="kpiRequired" class="kpi-value tabular">₹0</div>
+        <div id="kpiPaidSub" class="kpi-sub">₹0 paid · ₹0 insurance</div>
+      </div>
+      <div class="kpi-card kpi-warning" data-kpi-tab="finance" title="Click to inspect Pending balances">
+        <div class="kpi-label">Pending Balance (₹)</div>
+        <div id="kpiPending" class="kpi-value tabular">₹0</div>
+        <div id="kpiPendingSub" class="kpi-sub">0% pending of total</div>
+      </div>
+      <div class="kpi-card kpi-serious" data-kpi-filter="HELP_YES" title="Click to filter patients needing financial help">
+        <div class="kpi-label">Need Financial Help</div>
+        <div id="kpiHelpCount" class="kpi-value tabular">0</div>
+        <div id="kpiHelpSub" class="kpi-sub">0 urgent · ₹0 aid suggested</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: OVERVIEW & CLINICAL -->
+    <section id="tab-overview" class="tab-panel">
+      <div class="grid-2">
+        <div class="panel col-5">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Patient Clinical &amp; Bed Status</h2>
+              <div class="panel-subtitle">Click a slice to cross-filter dashboard</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="chartClinicalDonut" class="chart-wrap"></div>
+            <div id="legendClinicalDonut" class="chart-legend"></div>
+          </div>
+        </div>
+
+        <div class="panel col-7">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Patients by Disease &amp; Recovery Status</h2>
+              <div class="panel-subtitle">Relieved vs. Serious in Bed vs. Stable across diagnoses</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="chartDiseaseStacked" class="chart-wrap"></div>
+            <div id="legendDiseaseStacked" class="chart-legend"></div>
+          </div>
+        </div>
+
+        <div class="panel col-12">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Serious in Bed &amp; ICU Watchlist (Immediate Clinical &amp; Financial Attention)</h2>
+              <div class="panel-subtitle">Bedridden and critical patients sorted by severity and pending dues</div>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btnViewAllSerious" type="button">Open Full Serious-in-Bed View →</button>
+          </div>
+          <div class="panel-body">
+            <div id="overviewSeriousCards" class="watchlist-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SERIOUS IN BED -->
+    <section id="tab-serious" class="tab-panel hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Serious in Bed &amp; Critical ICU Patients</h2>
+            <div class="panel-subtitle">Detailed ward, attending doctor, pending dues, family income source, and financial help priority</div>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Ward / Bed</th>
+                <th>Diagnosis &amp; Doctor</th>
+                <th>Clinical Status</th>
+                <th>Severity</th>
+                <th>Required (₹)</th>
+                <th>Pending (₹)</th>
+                <th>Family Income &amp; Adjustment Plan</th>
+                <th>Financial Help</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tbodySerious"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TREATMENT COST & PENDING -->
+    <section id="tab-finance" class="tab-panel hidden">
+      <div class="grid-2">
+        <div class="panel col-7">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Treatment Cost: Paid vs. Pending by Disease (₹)</h2>
+              <div class="panel-subtitle">Click any disease bar to filter</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="chartCostByDisease" class="chart-wrap"></div>
+            <div id="legendCostByDisease" class="chart-legend"></div>
+          </div>
+        </div>
+
+        <div class="panel col-5">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Pending Amount by Financial Status (₹)</h2>
+              <div class="panel-subtitle">Click a status slice to filter</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="chartFinancialDonut" class="chart-wrap"></div>
+            <div id="legendFinancialDonut" class="chart-legend"></div>
+          </div>
+        </div>
+
+        <div class="panel col-12">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Patient Billing &amp; Pending Balance Ledger</h2>
+              <div class="panel-subtitle">Click any row to inspect or record a payment</div>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Clinical Status</th>
+                  <th>Diagnosis</th>
+                  <th>Required (₹)</th>
+                  <th>Paid (₹)</th>
+                  <th>Insurance (₹)</th>
+                  <th>Pending (₹)</th>
+                  <th>Collection %</th>
+                  <th>Financial Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyFinance"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FAMILY INCOME & FINANCIAL AID -->
+    <section id="tab-aid" class="tab-panel hidden">
+      <div class="grid-2">
+        <div class="panel col-6">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Pending Treatment Burden by Family Income Source (₹)</h2>
+              <div class="panel-subtitle">Shows which livelihoods face the highest unpaid medical bills</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="chartIncomePending" class="chart-wrap"></div>
+          </div>
+        </div>
+
+        <div class="panel col-6">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">How Families Plan to Adjust Costs (Patient Count)</h2>
+              <div class="panel-subtitle">Self-manageable vs. loans/asset pledges vs. unable without aid</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="chartAdjustmentPlan" class="chart-wrap"></div>
+          </div>
+        </div>
+
+        <div class="panel col-12">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Who Needs Financial Help — Prioritized Aid Queue</h2>
+              <div class="panel-subtitle">Ranked by Urgent → High → Moderate priority, showing family income, adjustment strategy &amp; recommended aid</div>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Patient &amp; Clinical Status</th>
+                  <th>Family Income Source</th>
+                  <th>Monthly Income (₹)</th>
+                  <th>Pending (₹)</th>
+                  <th>Burden (Months Income)</th>
+                  <th>How Family Plans to Adjust</th>
+                  <th>Recommended Aid (₹)</th>
+                  <th>Social Worker Notes</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyAid"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ALL PATIENTS DIRECTORY -->
+    <section id="tab-directory" class="tab-panel hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Complete Patient Directory</h2>
+            <div class="panel-subtitle">Click column headers to sort; click Inspect to view or update clinical &amp; financial status</div>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="PatientID">ID ↕</th>
+                <th data-sort="PatientName">Patient ↕</th>
+                <th data-sort="PrimaryDiagnosis">Diagnosis ↕</th>
+                <th data-sort="ClinicalStatus">Clinical Status ↕</th>
+                <th data-sort="TotalRequiredINR">Required (₹) ↕</th>
+                <th data-sort="PendingAmountINR">Pending (₹) ↕</th>
+                <th data-sort="FamilyIncomeSource">Income Source ↕</th>
+                <th data-sort="MonthlyFamilyIncomeINR">Monthly Income ↕</th>
+                <th data-sort="AdjustmentFeasibility">Adjustment ↕</th>
+                <th data-sort="FinancialHelpPriority">Help Priority ↕</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyDirectory"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Patient Detail Side Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true">
+    <aside class="drawer" aria-label="Patient details">
+      <div class="modal-header">
+        <div>
+          <h3 id="drawerTitle" style="margin:0;font-size:16px;">Patient Profile</h3>
+          <div id="drawerSubtitle" class="panel-subtitle"></div>
+        </div>
+        <button id="btnCloseDrawer" class="btn btn-outline btn-sm" type="button">Close</button>
+      </div>
+      <div id="drawerBody" style="flex:1;"></div>
+      <div class="modal-footer" id="drawerFooter"></div>
+    </aside>
+  </div>
+
+  <!-- Add / Edit Patient Modal -->
+  <div id="modalBackdrop" class="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="margin:0;font-size:16px;">Add Patient Record</h3>
+        <button id="btnCloseModal" class="btn btn-outline btn-sm" type="button">Cancel</button>
+      </div>
+      <form id="patientForm">
+        <div class="modal-body">
+          <input type="hidden" id="fEditingId" />
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fPatientID">Patient ID *</label>
+              <input id="fPatientID" required placeholder="PAT-1037" />
+            </div>
+            <div class="form-field">
+              <label for="fPatientName">Full Name *</label>
+              <input id="fPatientName" required />
+            </div>
+            <div class="form-field">
+              <label for="fAge">Age *</label>
+              <input id="fAge" type="number" min="0" max="120" required />
+            </div>
+            <div class="form-field">
+              <label for="fGender">Gender</label>
+              <select id="fGender">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fCityDistrict">City / District</label>
+              <input id="fCityDistrict" placeholder="Bengaluru" />
+            </div>
+            <div class="form-field">
+              <label for="fAdmissionDate">Admission Date</label>
+              <input id="fAdmissionDate" type="date" />
+            </div>
+            <div class="form-field">
+              <label for="fWardBed">Ward / Bed</label>
+              <input id="fWardBed" placeholder="ICU-A2 or Discharged" />
+            </div>
+            <div class="form-field">
+              <label for="fPrimaryDiagnosis">Primary Diagnosis *</label>
+              <input id="fPrimaryDiagnosis" required placeholder="Coronary Artery Disease" />
+            </div>
+            <div class="form-field">
+              <label for="fAttendingDoctor">Attending Doctor</label>
+              <input id="fAttendingDoctor" placeholder="Dr. Ananya Rao" />
+            </div>
+            <div class="form-field">
+              <label for="fClinicalStatus">Clinical Status *</label>
+              <select id="fClinicalStatus">
+                <option value="Relieved">Relieved</option>
+                <option value="Serious in Bed">Serious in Bed</option>
+                <option value="Critical - ICU">Critical - ICU</option>
+                <option value="Stable - Admitted">Stable - Admitted</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fBedStatus">Bed Status</label>
+              <select id="fBedStatus">
+                <option value="Discharged">Discharged</option>
+                <option value="Bedridden - Serious">Bedridden - Serious</option>
+                <option value="ICU Ventilator / Critical">ICU Ventilator / Critical</option>
+                <option value="General Bed - Recovering">General Bed - Recovering</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fSeverityScore">Severity Score (1–10)</label>
+              <input id="fSeverityScore" type="number" min="1" max="10" value="5" />
+            </div>
+
+            <div class="form-field">
+              <label for="fTotalRequiredINR">Total Treatment Required (₹) *</label>
+              <input id="fTotalRequiredINR" type="number" min="0" required />
+            </div>
+            <div class="form-field">
+              <label for="fAmountPaidINR">Amount Paid So Far (₹) *</label>
+              <input id="fAmountPaidINR" type="number" min="0" required />
+            </div>
+            <div class="form-field">
+              <label for="fInsuranceCoveredINR">Insurance / Govt Scheme Covered (₹)</label>
+              <input id="fInsuranceCoveredINR" type="number" min="0" value="0" />
+            </div>
+            <div class="form-field">
+              <label for="fFinancialStatus">Financial Status</label>
+              <select id="fFinancialStatus">
+                <option value="Critical Deficit">Critical Deficit</option>
+                <option value="Partially Paid">Partially Paid</option>
+                <option value="Aid Approved">Aid Approved</option>
+                <option value="Fully Paid">Fully Paid</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="fFamilyIncomeSource">Family Source of Income *</label>
+              <input id="fFamilyIncomeSource" required placeholder="Daily Wage Labor, Small Farming..." />
+            </div>
+            <div class="form-field">
+              <label for="fMonthlyFamilyIncomeINR">Monthly Family Income (₹)</label>
+              <input id="fMonthlyFamilyIncomeINR" type="number" min="0" value="10000" />
+            </div>
+            <div class="form-field">
+              <label for="fEarningMembersCount">Earning Members</label>
+              <input id="fEarningMembersCount" type="number" min="0" value="1" />
+            </div>
+            <div class="form-field">
+              <label for="fDependentsCount">Dependents</label>
+              <input id="fDependentsCount" type="number" min="0" value="3" />
+            </div>
+            <div class="form-field">
+              <label for="fAdjustmentPlan">How Family Plans to Adjust *</label>
+              <input id="fAdjustmentPlan" required placeholder="Hospital Installment Plan / NGO Needed" />
+            </div>
+            <div class="form-field">
+              <label for="fAdjustmentFeasibility">Adjustment Feasibility</label>
+              <select id="fAdjustmentFeasibility">
+                <option value="Cannot Adjust Independently">Cannot Adjust Independently</option>
+                <option value="Needs EMI / Partial Support">Needs EMI / Partial Support</option>
+                <option value="Self-Manageable">Self-Manageable</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fNeedsFinancialHelp">Needs Financial Help?</label>
+              <select id="fNeedsFinancialHelp">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fFinancialHelpPriority">Financial Help Priority</label>
+              <select id="fFinancialHelpPriority">
+                <option value="Urgent">Urgent</option>
+                <option value="High">High</option>
+                <option value="Moderate">Moderate</option>
+                <option value="None">None</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fRecommendedAidINR">Recommended Financial Aid (₹)</label>
+              <input id="fRecommendedAidINR" type="number" min="0" value="0" />
+            </div>
+            <div class="form-field full">
+              <label for="fSocialWorkerNotes">Social Worker / Medical Notes</label>
+              <textarea id="fSocialWorkerNotes" rows="2" placeholder="Context on family income, debt, or urgency..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btnCancelModal" class="btn btn-outline" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Patient Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="chart-tooltip" class="chart-tooltip"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="charts.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

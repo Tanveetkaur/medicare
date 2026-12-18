@@ -1,0 +1,247 @@
+{
+  "config": "{\"version\":\"5.53\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU06\",\"version\":\"5.53\",\"type\":2}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"linguisticSchemaSyncVersion\":2,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU06",
+            "path": "BaseThemes/CY24SU06.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Clinical & Bed Overview",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSectionClinicalOverview",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"cardTotalPatients\",\"layouts\":[{\"id\":0,\"position\":{\"x\":24,\"y\":24,\"z\":0,\"width\":280,\"height\":120,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.Total Patients\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Patients\"},\"Name\":\"Patients.Total Patients\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 280.0,
+          "x": 24.0,
+          "y": 24.0,
+          "z": 0.0
+        },
+        {
+          "config": "{\"name\":\"cardRelievedPatients\",\"layouts\":[{\"id\":0,\"position\":{\"x\":328,\"y\":24,\"z\":1,\"width\":280,\"height\":120,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.Relieved Patients\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Relieved Patients\"},\"Name\":\"Patients.Relieved Patients\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 280.0,
+          "x": 328.0,
+          "y": 24.0,
+          "z": 1.0
+        },
+        {
+          "config": "{\"name\":\"cardSeriousInBed\",\"layouts\":[{\"id\":0,\"position\":{\"x\":632,\"y\":24,\"z\":2,\"width\":280,\"height\":120,\"tabOrder\":2}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.Serious In Bed Patients\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Serious In Bed Patients\"},\"Name\":\"Patients.Serious In Bed Patients\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 280.0,
+          "x": 632.0,
+          "y": 24.0,
+          "z": 2.0
+        },
+        {
+          "config": "{\"name\":\"cardRecoveryRate\",\"layouts\":[{\"id\":0,\"position\":{\"x\":936,\"y\":24,\"z\":3,\"width\":320,\"height\":120,\"tabOrder\":3}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.Recovery Rate %\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Recovery Rate %\"},\"Name\":\"Patients.Recovery Rate %\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 320.0,
+          "x": 936.0,
+          "y": 24.0,
+          "z": 3.0
+        },
+        {
+          "config": "{\"name\":\"donutClinicalStatus\",\"layouts\":[{\"id\":0,\"position\":{\"x\":24,\"y\":168,\"z\":4,\"width\":420,\"height\":260,\"tabOrder\":4}}],\"singleVisual\":{\"visualType\":\"donutChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Patients.ClinicalStatus\",\"active\":true}],\"Y\":[{\"queryRef\":\"Patients.Total Patients\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"ClinicalStatus\"},\"Name\":\"Patients.ClinicalStatus\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Patients\"},\"Name\":\"Patients.Total Patients\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 260.0,
+          "width": 420.0,
+          "x": 24.0,
+          "y": 168.0,
+          "z": 4.0
+        },
+        {
+          "config": "{\"name\":\"barByDiagnosis\",\"layouts\":[{\"id\":0,\"position\":{\"x\":468,\"y\":168,\"z\":5,\"width\":788,\"height\":260,\"tabOrder\":5}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Patients.PrimaryDiagnosis\",\"active\":true}],\"Series\":[{\"queryRef\":\"Patients.ClinicalStatus\"}],\"Y\":[{\"queryRef\":\"Patients.Total Patients\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PrimaryDiagnosis\"},\"Name\":\"Patients.PrimaryDiagnosis\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"ClinicalStatus\"},\"Name\":\"Patients.ClinicalStatus\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Patients\"},\"Name\":\"Patients.Total Patients\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 260.0,
+          "width": 788.0,
+          "x": 468.0,
+          "y": 168.0,
+          "z": 5.0
+        },
+        {
+          "config": "{\"name\":\"tableSeriousPatients\",\"layouts\":[{\"id\":0,\"position\":{\"x\":24,\"y\":448,\"z\":6,\"width\":1232,\"height\":248,\"tabOrder\":6}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.PatientID\"},{\"queryRef\":\"Patients.PatientName\"},{\"queryRef\":\"Patients.WardBed\"},{\"queryRef\":\"Patients.PrimaryDiagnosis\"},{\"queryRef\":\"Patients.ClinicalStatus\"},{\"queryRef\":\"Patients.AttendingDoctor\"},{\"queryRef\":\"Patients.PendingAmountINR\"},{\"queryRef\":\"Patients.FinancialHelpPriority\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PatientID\"},\"Name\":\"Patients.PatientID\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PatientName\"},\"Name\":\"Patients.PatientName\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"WardBed\"},\"Name\":\"Patients.WardBed\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PrimaryDiagnosis\"},\"Name\":\"Patients.PrimaryDiagnosis\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"ClinicalStatus\"},\"Name\":\"Patients.ClinicalStatus\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"AttendingDoctor\"},\"Name\":\"Patients.AttendingDoctor\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PendingAmountINR\"},\"Name\":\"Patients.PendingAmountINR\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"FinancialHelpPriority\"},\"Name\":\"Patients.FinancialHelpPriority\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 248.0,
+          "width": 1232.0,
+          "x": 24.0,
+          "y": 448.0,
+          "z": 6.0
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "Treatment Cost & Pending",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSectionTreatmentFinance",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"cardTotalRequired\",\"layouts\":[{\"id\":0,\"position\":{\"x\":24,\"y\":24,\"z\":0,\"width\":280,\"height\":120,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.Total Treatment Required (INR)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Treatment Required (INR)\"},\"Name\":\"Patients.Total Treatment Required (INR)\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 280.0,
+          "x": 24.0,
+          "y": 24.0,
+          "z": 0.0
+        },
+        {
+          "config": "{\"name\":\"cardTotalPaid\",\"layouts\":[{\"id\":0,\"position\":{\"x\":328,\"y\":24,\"z\":1,\"width\":280,\"height\":120,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.Total Amount Paid (INR)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Amount Paid (INR)\"},\"Name\":\"Patients.Total Amount Paid (INR)\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 280.0,
+          "x": 328.0,
+          "y": 24.0,
+          "z": 1.0
+        },
+        {
+          "config": "{\"name\":\"cardTotalPending\",\"layouts\":[{\"id\":0,\"position\":{\"x\":632,\"y\":24,\"z\":2,\"width\":280,\"height\":120,\"tabOrder\":2}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.Total Pending Amount (INR)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Pending Amount (INR)\"},\"Name\":\"Patients.Total Pending Amount (INR)\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 280.0,
+          "x": 632.0,
+          "y": 24.0,
+          "z": 2.0
+        },
+        {
+          "config": "{\"name\":\"cardInsuranceCovered\",\"layouts\":[{\"id\":0,\"position\":{\"x\":936,\"y\":24,\"z\":3,\"width\":320,\"height\":120,\"tabOrder\":3}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.Total Insurance Covered (INR)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Insurance Covered (INR)\"},\"Name\":\"Patients.Total Insurance Covered (INR)\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 320.0,
+          "x": 936.0,
+          "y": 24.0,
+          "z": 3.0
+        },
+        {
+          "config": "{\"name\":\"colCostByDisease\",\"layouts\":[{\"id\":0,\"position\":{\"x\":24,\"y\":168,\"z\":4,\"width\":760,\"height\":270,\"tabOrder\":4}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Patients.PrimaryDiagnosis\",\"active\":true}],\"Y\":[{\"queryRef\":\"Patients.Total Amount Paid (INR)\"},{\"queryRef\":\"Patients.Total Pending Amount (INR)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PrimaryDiagnosis\"},\"Name\":\"Patients.PrimaryDiagnosis\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Amount Paid (INR)\"},\"Name\":\"Patients.Total Amount Paid (INR)\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Pending Amount (INR)\"},\"Name\":\"Patients.Total Pending Amount (INR)\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 270.0,
+          "width": 760.0,
+          "x": 24.0,
+          "y": 168.0,
+          "z": 4.0
+        },
+        {
+          "config": "{\"name\":\"donutFinancialStatus\",\"layouts\":[{\"id\":0,\"position\":{\"x\":808,\"y\":168,\"z\":5,\"width\":448,\"height\":270,\"tabOrder\":5}}],\"singleVisual\":{\"visualType\":\"donutChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Patients.FinancialStatus\",\"active\":true}],\"Y\":[{\"queryRef\":\"Patients.Total Pending Amount (INR)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"FinancialStatus\"},\"Name\":\"Patients.FinancialStatus\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Pending Amount (INR)\"},\"Name\":\"Patients.Total Pending Amount (INR)\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 270.0,
+          "width": 448.0,
+          "x": 808.0,
+          "y": 168.0,
+          "z": 5.0
+        },
+        {
+          "config": "{\"name\":\"tableBillingLedger\",\"layouts\":[{\"id\":0,\"position\":{\"x\":24,\"y\":456,\"z\":6,\"width\":1232,\"height\":240,\"tabOrder\":6}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.PatientID\"},{\"queryRef\":\"Patients.PatientName\"},{\"queryRef\":\"Patients.PrimaryDiagnosis\"},{\"queryRef\":\"Patients.TotalRequiredINR\"},{\"queryRef\":\"Patients.AmountPaidINR\"},{\"queryRef\":\"Patients.InsuranceCoveredINR\"},{\"queryRef\":\"Patients.PendingAmountINR\"},{\"queryRef\":\"Patients.FinancialStatus\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PatientID\"},\"Name\":\"Patients.PatientID\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PatientName\"},\"Name\":\"Patients.PatientName\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PrimaryDiagnosis\"},\"Name\":\"Patients.PrimaryDiagnosis\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"TotalRequiredINR\"},\"Name\":\"Patients.TotalRequiredINR\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"AmountPaidINR\"},\"Name\":\"Patients.AmountPaidINR\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"InsuranceCoveredINR\"},\"Name\":\"Patients.InsuranceCoveredINR\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PendingAmountINR\"},\"Name\":\"Patients.PendingAmountINR\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"FinancialStatus\"},\"Name\":\"Patients.FinancialStatus\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 240.0,
+          "width": 1232.0,
+          "x": 24.0,
+          "y": 456.0,
+          "z": 6.0
+        }
+      ],
+      "width": 1280.0
+    },
+    {
+      "config": "{}",
+      "displayName": "Family Income & Financial Aid",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.0,
+      "name": "ReportSectionFamilyAid",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"cardNeedHelp\",\"layouts\":[{\"id\":0,\"position\":{\"x\":24,\"y\":24,\"z\":0,\"width\":280,\"height\":120,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.Patients Needing Financial Help\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Patients Needing Financial Help\"},\"Name\":\"Patients.Patients Needing Financial Help\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 280.0,
+          "x": 24.0,
+          "y": 24.0,
+          "z": 0.0
+        },
+        {
+          "config": "{\"name\":\"cardUrgentAid\",\"layouts\":[{\"id\":0,\"position\":{\"x\":328,\"y\":24,\"z\":1,\"width\":280,\"height\":120,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.Urgent Aid Cases\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Urgent Aid Cases\"},\"Name\":\"Patients.Urgent Aid Cases\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 280.0,
+          "x": 328.0,
+          "y": 24.0,
+          "z": 1.0
+        },
+        {
+          "config": "{\"name\":\"cardRecommendedAid\",\"layouts\":[{\"id\":0,\"position\":{\"x\":632,\"y\":24,\"z\":2,\"width\":300,\"height\":120,\"tabOrder\":2}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.Total Recommended Aid (INR)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Recommended Aid (INR)\"},\"Name\":\"Patients.Total Recommended Aid (INR)\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 300.0,
+          "x": 632.0,
+          "y": 24.0,
+          "z": 2.0
+        },
+        {
+          "config": "{\"name\":\"cardAvgIncome\",\"layouts\":[{\"id\":0,\"position\":{\"x\":956,\"y\":24,\"z\":3,\"width\":300,\"height\":120,\"tabOrder\":3}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.Avg Monthly Family Income (INR)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Avg Monthly Family Income (INR)\"},\"Name\":\"Patients.Avg Monthly Family Income (INR)\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 120.0,
+          "width": 300.0,
+          "x": 956.0,
+          "y": 24.0,
+          "z": 3.0
+        },
+        {
+          "config": "{\"name\":\"barIncomeSource\",\"layouts\":[{\"id\":0,\"position\":{\"x\":24,\"y\":168,\"z\":4,\"width\":600,\"height\":260,\"tabOrder\":4}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Patients.FamilyIncomeSource\",\"active\":true}],\"Y\":[{\"queryRef\":\"Patients.Total Pending Amount (INR)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"FamilyIncomeSource\"},\"Name\":\"Patients.FamilyIncomeSource\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Pending Amount (INR)\"},\"Name\":\"Patients.Total Pending Amount (INR)\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 260.0,
+          "width": 600.0,
+          "x": 24.0,
+          "y": 168.0,
+          "z": 4.0
+        },
+        {
+          "config": "{\"name\":\"barAdjustmentPlan\",\"layouts\":[{\"id\":0,\"position\":{\"x\":648,\"y\":168,\"z\":5,\"width\":608,\"height\":260,\"tabOrder\":5}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Patients.AdjustmentFeasibility\",\"active\":true}],\"Series\":[{\"queryRef\":\"Patients.FinancialHelpPriority\"}],\"Y\":[{\"queryRef\":\"Patients.Total Patients\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"AdjustmentFeasibility\"},\"Name\":\"Patients.AdjustmentFeasibility\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"FinancialHelpPriority\"},\"Name\":\"Patients.FinancialHelpPriority\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Total Patients\"},\"Name\":\"Patients.Total Patients\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 260.0,
+          "width": 608.0,
+          "x": 648.0,
+          "y": 168.0,
+          "z": 5.0
+        },
+        {
+          "config": "{\"name\":\"tableFinancialAidQueue\",\"layouts\":[{\"id\":0,\"position\":{\"x\":24,\"y\":448,\"z\":6,\"width\":1232,\"height\":248,\"tabOrder\":6}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Patients.PatientID\"},{\"queryRef\":\"Patients.PatientName\"},{\"queryRef\":\"Patients.ClinicalStatus\"},{\"queryRef\":\"Patients.FamilyIncomeSource\"},{\"queryRef\":\"Patients.MonthlyFamilyIncomeINR\"},{\"queryRef\":\"Patients.AdjustmentPlan\"},{\"queryRef\":\"Patients.PendingAmountINR\"},{\"queryRef\":\"Patients.RecommendedAidINR\"},{\"queryRef\":\"Patients.FinancialHelpPriority\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Patients\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PatientID\"},\"Name\":\"Patients.PatientID\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PatientName\"},\"Name\":\"Patients.PatientName\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"ClinicalStatus\"},\"Name\":\"Patients.ClinicalStatus\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"FamilyIncomeSource\"},\"Name\":\"Patients.FamilyIncomeSource\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"MonthlyFamilyIncomeINR\"},\"Name\":\"Patients.MonthlyFamilyIncomeINR\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"AdjustmentPlan\"},\"Name\":\"Patients.AdjustmentPlan\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"PendingAmountINR\"},\"Name\":\"Patients.PendingAmountINR\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"RecommendedAidINR\"},\"Name\":\"Patients.RecommendedAidINR\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"FinancialHelpPriority\"},\"Name\":\"Patients.FinancialHelpPriority\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 248.0,
+          "width": 1232.0,
+          "x": 24.0,
+          "y": 448.0,
+          "z": 6.0
+        }
+      ],
+      "width": 1280.0
+    }
+  ]
+}
