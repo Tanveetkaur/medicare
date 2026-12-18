@@ -1,0 +1,8 @@
+.git/
+.gitignore
+.vscode/
+README.md
+start-website.ps1
+powerbi/
+*.log
+*.tmp

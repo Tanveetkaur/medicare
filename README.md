@@ -12,6 +12,7 @@ An integrated **Power BI Project (`.pbip`)** and **Interactive Web Portal** buil
 4. [Power BI Semantic Model & DAX Measures](#power-bi-semantic-model--dax-measures)
 5. [Project Structure](#project-structure)
 6. [Quick Start](#quick-start)
+7. [Deploy to Google Cloud Run](#deploy-to-google-cloud-run)
 
 ---
 
@@ -187,3 +188,28 @@ medical-care-dashboard/
 1. Open `powerbi/MedicalCareDashboard.pbip` in **Power BI Desktop**.
 2. If you moved the repository folder, update **Home → Transform data → Edit parameters → `CsvFilePath`** to point to your `data/patients.csv`.
 3. Click **Refresh** to sync any updates exported from the web portal.
+
+---
+
+## Deploy to Google Cloud Run
+
+The repository includes `Dockerfile`, `nginx.conf.template`, and `.dockerignore` configured to listen on Cloud Run's dynamic `$PORT` (`8080` default).
+
+```mermaid
+flowchart LR
+    GH["GitHub Repo<br/>Tanveetkaur/medicare"] -->|"Cloud Build (Dockerfile)"| IMG["Container Image<br/>(nginx:1.27-alpine + web/)"]
+    IMG -->|"Deploy on $PORT"| CR["Google Cloud Run Service<br/>(HTTPS Public URL)"]
+```
+
+### Method 1 — Deploy Directly from GitHub (No Local CLI Needed)
+1. Open **Google Cloud Console → Cloud Run → Create Service** (or **Deploy Container**).
+2. Choose **Continuously deploy from a repository (source or function)** and click **Set up with Cloud Build**.
+3. Connect **GitHub** and select **`Tanveetkaur/medicare`** (branch `^main$`, build type **Dockerfile**, source location `/Dockerfile`).
+4. Set **Authentication** to **Allow unauthenticated invocations** (or require IAM if internal-only), and click **Create**.
+
+### Method 2 — Deploy via `gcloud` CLI
+```powershell
+gcloud auth login
+gcloud config set project YOUR_GCP_PROJECT_ID
+gcloud run deploy medicare-portal --source . --region asia-south1 --allow-unauthenticated
+```
